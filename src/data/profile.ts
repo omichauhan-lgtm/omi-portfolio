@@ -26,7 +26,7 @@ export const profile = {
         "Shipping async backend infrastructure, multi-agent AI workflows, and containerized benchmarks that stump frontier LLMs. Core contributor to ADEN (YC) & LangGraph.",
     availability: "Open to SDE, Backend & AI Engineering roles",
     contact: {
-        email: "omichauhan427@gmail.com",
+        email: "omiichauhan.work@gmail.com",
         studentEmail: "oc23mmb0a31@student.nitw.ac.in",
         phone: "+91-9770845401",
         linkedin: "https://www.linkedin.com/in/omii-chauhan/",
@@ -61,7 +61,7 @@ export const profile = {
             role: "Open Source Contributor",
             company: "LangGraph (langchain-ai)",
             badge: "Upstream OSS",
-            period: "Jul 2026 – Present",
+            period: "Apr 2026 – Jul 2026",
             location: "Remote",
             details: [
                 "Patched a critical event-loop freezing bug in ToolNode.ainvoke() caused by silent SSE read timeouts in MCP clients by engineering a configurable asyncio.wait_for timeout wrapper and standardized ToolMessage error propagation (PR #8357).",
@@ -72,7 +72,7 @@ export const profile = {
             role: "Core Framework Contributor",
             company: "ADEN (Y Combinator)",
             badge: "YC-Backed OSS",
-            period: "Feb 2026 – Present",
+            period: "Feb 2026 – Jun 2026",
             location: "Remote",
             details: [
                 "Engineered per-key asyncio.Lock synchronization to resolve a critical TOCTOU race condition in agent checkpointing and added schema-validation corruption tests with quarantine isolation.",
