@@ -1,53 +1,71 @@
-import { motion } from 'framer-motion'
-import { Mail, Github, Linkedin } from 'lucide-react'
-import GradientIcon from './ui/GradientIcon'
+import { useState } from 'react'
+import { Check, Copy, Github, Linkedin, Mail } from 'lucide-react'
+import { profile } from '../data/profile'
 
 const Contact = () => {
+    const [copied, setCopied] = useState(false)
+
+    const copyEmail = () => {
+        navigator.clipboard.writeText(profile.contact.email)
+        setCopied(true)
+        setTimeout(() => setCopied(false), 2000)
+    }
+
     return (
-        <section id="contact" className="py-20 mb-20">
-            <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                className="bg-gradient-to-br from-spotify-dark to-black rounded-2xl p-12 text-center border border-white/5"
-            >
-                <h2 className="text-4xl font-bold mb-4">Let's Create Something Amazing</h2>
-                <p className="text-spotify-grey text-xl mb-8 max-w-2xl mx-auto">
-                    I'm currently open to new opportunities in Full Stack Development and Data Analysis.
-                    Whether you have a question or just want to say hi, I'll try my best to get back to you!
+        <section id="contact" className="pt-16 pb-10 border-t border-white/[0.06]">
+            <div className="rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#131318] to-[#0c0c0f] p-8 sm:p-12 text-center">
+                <p className="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-3">
+                    04 / Get In Touch
+                </p>
+                <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
+                    Let&apos;s build something reliable.
+                </h2>
+                <p className="mt-4 max-w-xl mx-auto text-sm sm:text-base text-zinc-400 leading-relaxed">
+                    Open to Software Engineering, Backend, and AI/ML Engineering roles (internships &amp; remote contracts). Feel free to reach out directly.
                 </p>
 
-                <div className="flex flex-col md:flex-row items-center justify-center gap-6">
+                <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                     <a
-                        href="https://mail.google.com/mail/?view=cm&fs=1&to=omichauhan427@gmail.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="relative z-50 cursor-pointer flex items-center gap-2 bg-spotify-green text-black font-bold px-8 py-4 rounded-full hover:scale-105 transition-transform hover:shadow-[0_0_20px_rgba(29,185,84,0.6)]"
+                        href={`mailto:${profile.contact.email}`}
+                        className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-emerald-400 transition-colors"
                     >
-                        <GradientIcon icon={Mail} preset="luxury-gold" size={20} className="text-black" />
-                        <span className="text-black font-rajdhani font-bold">Say Hello</span>
+                        <Mail size={16} />
+                        Email Me
                     </a>
 
-                    <div className="flex gap-4">
-                        <a
-                            href="https://github.com/omichauhan-lgtm"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-4 bg-white/10 rounded-full hover:bg-white/20 transition-colors text-white"
-                        >
-                            <GradientIcon icon={Github} preset="luxury-gold" size={24} />
-                        </a>
-                        <a
-                            href="https://www.linkedin.com/in/omii-chauhan/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-4 bg-white/10 rounded-full hover:bg-white/20 transition-colors text-white"
-                        >
-                            <GradientIcon icon={Linkedin} preset="luxury-gold" size={24} />
-                        </a>
-                    </div>
+                    <button
+                        onClick={copyEmail}
+                        className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-mono text-zinc-300 hover:text-white hover:border-white/20 transition-all"
+                    >
+                        {copied ? <Check size={15} className="text-emerald-400" /> : <Copy size={15} />}
+                        {copied ? 'Copied!' : profile.contact.email}
+                    </button>
+
+                    <a
+                        href={profile.contact.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-2.5 text-zinc-300 hover:text-white hover:border-white/20 transition-all"
+                        aria-label="GitHub"
+                    >
+                        <Github size={18} />
+                    </a>
+                    <a
+                        href={profile.contact.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-2.5 text-zinc-300 hover:text-white hover:border-white/20 transition-all"
+                        aria-label="LinkedIn"
+                    >
+                        <Linkedin size={18} />
+                    </a>
                 </div>
-            </motion.div>
+            </div>
+
+            <footer className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-zinc-600">
+                <span>© {new Date().getFullYear()} Omii Chauhan</span>
+                <span>{profile.contact.location}</span>
+            </footer>
         </section>
     )
 }

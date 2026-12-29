@@ -1,88 +1,81 @@
-// @ts-nocheck
-import { motion } from 'framer-motion'
-import { Github, ExternalLink, Play } from 'lucide-react'
+import React from 'react'
+import { Github, ExternalLink } from 'lucide-react'
 import { Project } from '../data/projects'
-import GradientIcon from './ui/GradientIcon'
 
 interface ProjectCardProps {
     project: Project
 }
 
-/**
- * ProjectCard Component
- * Individual card for displaying project details (Image, Title, Description, Tech Stack).
- * Features hover effects for the image and "Play" button.
- */
 const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
     return (
-        <motion.div
-            whileHover={{ y: -10 }}
-            className="bg-spotify-dark rounded-md p-4 hover:bg-spotify-light transition-colors duration-300 group relative"
-        >
-            {/* Image Container */}
-            <div className="relative aspect-video mb-4 overflow-hidden rounded-md shadow-lg">
+        <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111114] hover:border-emerald-500/35 transition-all duration-300">
+            {/* Thumbnail */}
+            <div className="relative aspect-[16/9] overflow-hidden border-b border-white/[0.06] bg-zinc-900">
                 <img
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                    className="h-full w-full object-cover opacity-90 group-hover:scale-[1.03] group-hover:opacity-100 transition-all duration-500"
                 />
-                {/* Play Button Overlay */}
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
-                    <motion.a
+                {project.highlight && (
+                    <span className="absolute top-3 left-3 rounded-md border border-emerald-400/30 bg-[#09090b]/85 px-2.5 py-1 text-[11px] font-mono font-medium text-emerald-300 backdrop-blur-md">
+                        {project.highlight}
+                    </span>
+                )}
+            </div>
+
+            {/* Body */}
+            <div className="flex flex-1 flex-col p-5">
+                <div className="mb-2">
+                    <h3 className="text-lg font-semibold text-white group-hover:text-emerald-300 transition-colors">
+                        {project.title}
+                    </h3>
+                    <p className="text-xs font-mono text-zinc-500 mt-0.5">
+                        {project.subtitle}
+                    </p>
+                </div>
+
+                <p className="text-sm text-zinc-400 leading-relaxed mb-5">
+                    {project.description}
+                </p>
+
+                {/* Tech Stack */}
+                <div className="flex flex-wrap gap-1.5 mb-5 mt-auto">
+                    {project.tech.map((tech) => (
+                        <span
+                            key={tech}
+                            className="rounded-md border border-white/[0.07] bg-white/[0.03] px-2 py-0.5 text-[11px] font-mono text-zinc-300"
+                        >
+                            {tech}
+                        </span>
+                    ))}
+                </div>
+
+                {/* Action Links */}
+                <div className="flex items-center gap-4 pt-3 border-t border-white/[0.06]">
+                    <a
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        whileHover={{ scale: 1.1 }}
-                        whileTap={{ scale: 0.9 }}
-                        className="bg-spotify-green text-black rounded-full p-4 shadow-xl translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-300 hover:text-white transition-colors"
                     >
-                        <Play fill="currentColor" className="ml-1" />
-                    </motion.a>
+                        <Github size={14} />
+                        Source Code
+                    </a>
+                    {project.demo && (
+                        <a
+                            href={project.demo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 hover:text-emerald-300 transition-colors"
+                        >
+                            <ExternalLink size={14} />
+                            Live Demo
+                        </a>
+                    )}
                 </div>
             </div>
-
-            {/* Content */}
-            <h3 className="text-xl font-bold mb-1 truncate">{project.title}</h3>
-            <p className="text-spotify-grey text-sm line-clamp-2 mb-4 h-10">
-                {project.description}
-            </p>
-
-            {/* Tags */}
-            <div className="flex flex-wrap gap-2 mb-4">
-                {project.tech.slice(0, 3).map((tech) => (
-                    <span key={tech} className="text-xs bg-white/10 px-2 py-1 rounded-full text-white/80">
-                        {tech}
-                    </span>
-                ))}
-                {project.tech.length > 3 && (
-                    <span className="text-xs bg-white/10 px-2 py-1 rounded-full text-white/80">
-                        +{project.tech.length - 3}
-                    </span>
-                )}
-            </div>
-
-            {/* Links */}
-            <div className="flex gap-4 mt-auto">
-                <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-spotify-grey hover:text-white transition-colors flex items-center gap-1 text-sm"
-                >
-                    <GradientIcon icon={Github} preset="spotify-green" size={16} /> Code
-                </a>
-                {project.demo && (
-                    <a
-                        href={project.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-spotify-grey hover:text-white transition-colors flex items-center gap-1 text-sm"
-                    >
-                        <GradientIcon icon={ExternalLink} preset="cyber-cyan" size={16} /> Demo
-                    </a>
-                )}
-            </div>
-        </motion.div>
+        </article>
     )
 }
 

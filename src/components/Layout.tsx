@@ -6,13 +6,9 @@ interface LayoutProps {
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
     return (
-        <div className="min-h-screen bg-transparent text-white selection:bg-spotify-green selection:text-black overflow-x-hidden">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
-                <div className="relative z-10 pointer-events-auto">
-                    {children}
-                </div>
-            </div>
-        </div>
+        <main className="relative z-10 mx-auto max-w-5xl px-5 sm:px-8 pt-24 pb-20">
+            {children}
+        </main>
     )
 }
 

@@ -1,7 +1,12 @@
+export type ProjectCategory = 'All' | 'AI & Agents' | 'Backend & Quant' | 'Full-Stack & Data'
+
 export interface Project {
     id: number
     title: string
+    subtitle: string
     description: string
+    highlight?: string
+    category: Exclude<ProjectCategory, 'All'>
     tech: string[]
     image: string
     github: string
@@ -10,75 +15,76 @@ export interface Project {
 
 export const projects: Project[] = [
     {
-        id: 8,
+        id: 1,
+        title: "Quantitative Finance Tools",
+        subtitle: "Portfolio Optimization & Tail-Risk Engine",
+        highlight: "Featured in Awesome Quant",
+        description:
+            "Production-grade, type-hinted Python library implementing Mean-Variance Optimization (Sharpe Ratio maximization via SciPy SLSQP), parametric Value at Risk (VaR), and Conditional VaR (Expected Shortfall) with automated pytest invariants.",
+        category: "Backend & Quant",
+        tech: ["Python", "SciPy", "NumPy", "Pandas", "pytest"],
+        image: `${import.meta.env.BASE_URL}assets/quantitative_finance_thumbnail.png`,
+        github: "https://github.com/omichauhan-lgtm/quantitative-finance-tools"
+    },
+    {
+        id: 2,
+        title: "OMI Gateway",
+        subtitle: "Sovereign Multi-Provider AI Router",
+        highlight: "BYOK + Chaos & Red-Team Harness",
+        description:
+            "Low-latency FastAPI routing gateway abstracting OpenAI, Anthropic, DeepSeek, Gemini, and Sarvam AI with BYOK overrides, dynamic provider fallback, deterministic mock testing, shadow evaluation, and CI governance gates.",
+        category: "AI & Agents",
+        tech: ["Python", "FastAPI", "Redis", "Docker", "LLM Routing"],
+        image: `${import.meta.env.BASE_URL}assets/omi_gateway_thumbnail.png`,
+        github: "https://github.com/omichauhan-lgtm/omi-gateway"
+    },
+    {
+        id: 3,
+        title: "AI Multi-Strategy Fund Platform",
+        subtitle: "Autonomous 5-Agent Research & Allocation Pipeline",
+        description:
+            "Asynchronous multi-agent investment simulation orchestrating Data Ingestion, Strategy Research, Backtesting, Hierarchical Risk-Parity Portfolio Construction, and Execution Planning via LangGraph, Redis queues, and Next.js.",
+        category: "AI & Agents",
+        tech: ["LangGraph", "Python", "Redis", "FastAPI", "Next.js"],
+        image: `${import.meta.env.BASE_URL}assets/hedge_fund_thumb.png`,
+        github: "https://github.com/omichauhan-lgtm/ai-hedge-fund-platform"
+    },
+    {
+        id: 4,
         title: "Visual Workflow Builder",
-        description: "Production-grade node-based pipeline editor with real-time DAG validation using Kahn's Algorithm (Topological Sort). Features an extensible BaseNode abstraction, reducing boilerplate by 40%, and state synchronization using Zustand.",
-        tech: ["React Flow", "React", "Zustand", "FastAPI", "Python", "REST APIs"],
-        image: "/omi-portfolio/assets/workflow_builder_thumb.png",
+        subtitle: "Node-Based DAG Editor & Cycle Validation API",
+        highlight: "Live Demo",
+        description:
+            "Full-stack node pipeline editor featuring a FastAPI backend running Kahn's Algorithm (O(V+E) topological sort) for real-time DAG cycle detection, extensible BaseNode abstractions (-40% UI boilerplate), and regex variable handle parsing.",
+        category: "Full-Stack & Data",
+        tech: ["React", "TypeScript", "React Flow", "Zustand", "FastAPI"],
+        image: `${import.meta.env.BASE_URL}assets/workflow_builder_thumb.png`,
         github: "https://github.com/omichauhan-lgtm/vectorshift-assessment",
         demo: "https://frontend-tau-gules-tjmhfwi1bj.vercel.app"
     },
     {
-        id: 6,
-        title: "End-to-End Analytics Engineering",
-        description: "Modern Data Stack implementation. Processed and transformed 1M+ synthetic sales records using dbt models and Snowflake warehouse pipelines, enforcing strict schema validation via CI/CD.",
-        tech: ["Advanced SQL", "dbt Modeling", "Snowflake", "Data Warehousing", "CI/CD"],
-        image: "/omi-portfolio/assets/analytics_architecture.png",
-        github: "https://github.com/omichauhan-lgtm/advanced-analytics-engineering",
-        demo: "#"
-    },
-    {
         id: 5,
-        title: "AI Multi-Strategy Fund Architect",
-        description: "Autonomous Hedge-Fund-as-a-Service infrastructure. Built a multi-agent orchestration workflow using LangGraph and Redis queues, where independent agents generate allocation signals asynchronously.",
-        tech: ["Python", "Next.js 14", "LangGraph", "FastAPI", "Redis"],
-        image: "/omi-portfolio/assets/hedge_fund_thumb.png",
-        github: "https://github.com/omichauhan-lgtm/ai-hedge-fund-platform",
-        demo: "#"
-    },
-    {
-        id: 7,
-        title: "Quantitative Finance Tools",
-        description: "High-performance Python library for portfolio optimization (MVO) and rigorous risk metrics (VaR, CVaR). Designed for algorithmic trading workflows.",
-        tech: ["Python", "NumPy", "SciPy", "Financial Math"],
-        image: "/omi-portfolio/assets/quantitative_finance_thumbnail.png",
-        github: "https://github.com/omichauhan-lgtm/quantitative-finance-tools",
-        demo: "#"
-    },
-    {
-        id: 4,
-        title: "E-Commerce Sales Analytics Engine",
-        description: "Robust EDA pipeline processing 5,000+ records. Automated data cleaning and publication-ready Seaborn visualization generation for revenue trend analysis.",
-        tech: ["Python", "Pandas", "Seaborn", "Matplotlib", "Data Cleaning"],
-        image: "/omi-portfolio/assets/ecommerce_analytics_thumbnail.png",
-        github: "https://github.com/omichauhan-lgtm/python-eda-starter",
-        demo: "#"
-    },
-    {
-        id: 1,
-        title: "AutoSight SaaS",
-        description: "AI-Powered Automotive Market Analysis Platform. Multi-tenant SaaS for demand forecasting and customer segmentation.",
-        tech: ["FastAPI", "React", "PostgreSQL", "Redis", "Docker"],
-        image: "/omi-portfolio/assets/customer_segments.png",
-        github: "https://github.com/omichauhan-lgtm/automotive-market-demand",
-        demo: "#"
-    },
-    {
-        id: 2,
-        title: "Credit Risk Intelligence",
-        description: "Engineered a containerized batch processing engine (Docker) capable of scoring 10,000+ loan applications asynchronously via FastAPI workers, computing EAD and LGD metrics.",
-        tech: ["Python", "Streamlit", "Scikit-learn", "Docker", "FastAPI"],
-        image: "/omi-portfolio/assets/credit_risk_dashboard_ui.png",
+        title: "FinTech Credit Risk Engine",
+        subtitle: "Calibrated ML & Async Batch Scoring",
+        highlight: "10k+ Loans in <5s",
+        description:
+            "Containerized Docker + FastAPI batch scoring engine computing Exposure at Default (EAD) and Loss Given Default (LGD) asynchronously, powered by a probability-calibrated Random Forest & XGBoost ensemble.",
+        category: "Backend & Quant",
+        tech: ["Python", "XGBoost", "Scikit-learn", "FastAPI", "Docker"],
+        image: `${import.meta.env.BASE_URL}assets/credit_risk_dashboard_ui.png`,
         github: "https://github.com/omichauhan-lgtm/credit-risk-saas",
         demo: "https://credit-risk-saas.streamlit.app"
     },
     {
-        id: 3,
-        title: "Gridiron Tactics Engine",
-        description: "C++ Console Strategy Game. features a complex gameplay loop connecting a 'Film Room' analysis simulator with a persistent inventory economy. Demonstrates advanced OOP and System Architecture.",
-        tech: ["C++17", "STL", "Object-Oriented Design", "Memory Management"],
-        image: "/omi-portfolio/assets/gridiron_tactics.png",
-        github: "https://github.com/omichauhan-lgtm/gridiron-tactics",
-        demo: "#"
+        id: 6,
+        title: "End-to-End Analytics Engineering",
+        subtitle: "Modern Data Stack on Snowflake & dbt",
+        highlight: "1M+ Records · 100% Test Coverage",
+        description:
+            "Transformed 1M+ sales records through staging, intermediate, and dimensional dbt models on Snowflake with automated CI/CD schema enforcement and constraint validation.",
+        category: "Full-Stack & Data",
+        tech: ["SQL", "dbt", "Snowflake", "CI/CD", "Data Modeling"],
+        image: `${import.meta.env.BASE_URL}assets/analytics_architecture.png`,
+        github: "https://github.com/omichauhan-lgtm/advanced-analytics-engineering"
     }
 ]

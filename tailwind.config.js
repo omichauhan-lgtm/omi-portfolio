@@ -7,27 +7,20 @@ export default {
     theme: {
         extend: {
             colors: {
-                spotify: {
-                    black: '#121212',
-                    dark: '#181818',
-                    light: '#282828',
-                    green: '#1DB954',
-                    white: '#FFFFFF',
-                    grey: '#B3B3B3'
+                surface: {
+                    950: '#09090b',
+                    900: '#111114',
+                    850: '#16161a',
+                    800: '#1c1c21',
                 },
-                tesla: {
-                    red: '#E82127'
-                },
-                neon: {
-                    blue: '#00f3ff',
-                    pink: '#ff00ff',
-                    purple: '#bd00ff'
+                accent: {
+                    DEFAULT: '#10b981',
+                    soft: '#34d399',
                 }
             },
             fontFamily: {
-                sans: ['Inter', 'sans-serif'],
-                orbitron: ['Orbitron', 'sans-serif'],
-                rajdhani: ['Rajdhani', 'sans-serif']
+                sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
             }
         },
     },

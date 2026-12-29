@@ -1,168 +1,155 @@
 import { motion } from 'framer-motion'
-import { Calendar, MapPin, Briefcase, GraduationCap, Code2, Database, Brain, Terminal, Shield, Target, Zap, BookOpen, Cloud, Cpu, GitBranch, Server } from 'lucide-react'
-import GradientIcon from './ui/GradientIcon'
+import { Award, Briefcase, GraduationCap, Layers } from 'lucide-react'
 import { profile } from '../data/profile'
 
-/**
- * About Component
- * Showcases the user's bio, skills, experience, and certifications dynamically from profile.ts.
- */
 const About = () => {
     return (
-        <section id="about" className="py-20">
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="max-w-4xl mx-auto"
-            >
-                <h2 className="text-3xl font-bold mb-8 flex items-center gap-3">
-                    <span className="text-spotify-green">02.</span> About Me
+        <div className="space-y-20">
+            {/* Experience Section */}
+            <section id="experience" className="py-16 border-t border-white/[0.06]">
+                <p className="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-2">
+                    02 / Career & Open Source
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-10">
+                    Experience
                 </h2>
 
-                {/* Bio */}
-                <p className="text-spotify-grey text-lg leading-relaxed mb-6">
-                    {profile.bio.intro}
-                </p>
-                <p className="text-spotify-grey text-lg leading-relaxed mb-6">
-                    {profile.bio.education}
-                </p>
-
-                <div className="grid md:grid-cols-2 gap-12 mb-12">
-
-                    {/* Experience */}
-                    <div>
-                        <h3 className="text-2xl font-bold mb-6 flex items-center gap-2 text-white">
-                            <GradientIcon icon={Briefcase} preset="spotify-green" /> Experience
-                        </h3>
-                        <div className="relative border-l-2 border-spotify-light ml-3 pl-8 pb-2">
-                            {profile.experience.map((exp, index) => (
-                                <motion.div
-                                    key={index}
-                                    initial={{ opacity: 0, x: -20 }}
-                                    whileInView={{ opacity: 1, x: 0 }}
-                                    viewport={{ once: true }}
-                                    className="relative mb-12"
-                                >
-                                    <div className="absolute -left-[41px] top-0 w-5 h-5 bg-spotify-green rounded-full border-4 border-spotify-black" />
-
-                                    <h4 className="text-xl font-bold text-white">{exp.role}</h4>
-                                    <h5 className="text-lg text-spotify-green mb-2">{exp.company}</h5>
-
-                                    <div className="flex flex-col gap-1 text-sm text-spotify-grey mb-4">
-                                        <span className="flex items-center gap-2"><Calendar size={14} /> {exp.period}</span>
-                                        <span className="flex items-center gap-2"><MapPin size={14} /> {exp.location}</span>
+                <div className="space-y-6">
+                    {profile.experience.map((exp, index) => (
+                        <motion.div
+                            key={`${exp.company}-${index}`}
+                            initial={{ opacity: 0, y: 12 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: index * 0.05, duration: 0.35 }}
+                            className="rounded-2xl border border-white/[0.07] bg-[#111114] p-6 hover:border-white/[0.14] transition-colors"
+                        >
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                                <div>
+                                    <div className="flex flex-wrap items-center gap-2.5">
+                                        <h3 className="text-lg font-semibold text-white">
+                                            {exp.role}
+                                        </h3>
+                                        {exp.badge && (
+                                            <span className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-mono text-emerald-300">
+                                                {exp.badge}
+                                            </span>
+                                        )}
                                     </div>
+                                    <p className="text-sm font-medium text-emerald-400 mt-0.5">
+                                        {exp.company} · <span className="text-zinc-500 font-normal">{exp.location}</span>
+                                    </p>
+                                </div>
+                                <span className="text-xs font-mono text-zinc-400 shrink-0">
+                                    {exp.period}
+                                </span>
+                            </div>
 
-                                    <ul className="list-disc list-inside text-spotify-grey space-y-2 text-sm">
-                                        {exp.details.map((detail, idx) => (
-                                            <li key={idx} dangerouslySetInnerHTML={{ __html: detail.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
-                                        ))}
-                                    </ul>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </div>
+                            <ul className="space-y-2.5 text-sm text-zinc-400 leading-relaxed">
+                                {exp.details.map((detail, idx) => (
+                                    <li key={idx} className="flex items-start gap-2.5">
+                                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500/70" />
+                                        <span>{detail}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </motion.div>
+                    ))}
+                </div>
+            </section>
 
-                    {/* Education & Skills */}
-                    <div className="space-y-12">
-                        <div>
-                            <h3 className="text-2xl font-bold mb-6 flex items-center gap-2 text-white">
-                                <GradientIcon icon={GraduationCap} preset="spotify-green" /> Education
-                            </h3>
-                            <div className="bg-spotify-dark p-6 rounded-xl border border-white/5 space-y-4">
-                                {profile.education.map((edu, index) => (
-                                    <div key={index}>
-                                        <h4 className="text-xl font-bold text-white">{edu.degree}</h4>
-                                        <h5 className="text-spotify-green">{edu.institution}</h5>
-                                        <div className="flex justify-between items-center mt-1 text-sm text-spotify-grey">
-                                            <span>{edu.year}</span>
-                                            <span>{edu.details}</span>
-                                        </div>
-                                    </div>
+            {/* Skills, Education & Credentials */}
+            <section id="skills" className="py-16 border-t border-white/[0.06]">
+                <p className="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-2">
+                    03 / Capabilities & Background
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-10">
+                    Technical Stack & Education
+                </h2>
+
+                {/* Categorized Skills Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-12">
+                    {profile.skillGroups.map((group) => (
+                        <div
+                            key={group.category}
+                            className="rounded-2xl border border-white/[0.07] bg-[#111114] p-5"
+                        >
+                            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-400 mb-3.5">
+                                <Layers size={14} className="text-emerald-400" />
+                                {group.category}
+                            </div>
+                            <div className="flex flex-wrap gap-2">
+                                {group.items.map((item) => (
+                                    <span
+                                        key={item}
+                                        className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-xs font-mono text-zinc-200"
+                                    >
+                                        {item}
+                                    </span>
                                 ))}
                             </div>
                         </div>
-
-                        <div>
-                            <h3 className="text-2xl font-bold mb-6 flex items-center gap-2 text-white">
-                                <GradientIcon icon={Terminal} preset="spotify-green" /> Technical Arsenal
-                            </h3>
-                            <div className="grid grid-cols-2 gap-3">
-                                {profile.skills.map((skill, index) => {
-                                    // Map string icon names to Lucide components if needed, or just use a generic icon.
-                                    // For simplicity, we use the Database icon as fallback, but ideally map them.
-                                    return (
-                                        <div key={index} className="bg-spotify-dark p-3 rounded-lg border border-white/5 flex items-center gap-2 hover:bg-white/5 transition-colors">
-                                            <span className="text-spotify-green"><GradientIcon icon={Terminal} preset={skill.preset as any || "spotify-green"} size={16} /></span>
-                                            <span className="text-sm text-white/90">{skill.name}</span>
-                                        </div>
-                                    )
-                                })}
-                            </div>
-                        </div>
-                    </div>
+                    ))}
                 </div>
 
-                {/* Leadership & Cognitive */}
-                <div className="grid md:grid-cols-2 gap-12">
-                    <div>
-                        <h3 className="text-2xl font-bold mb-6 flex items-center gap-2 text-white">
-                            <GradientIcon icon={Briefcase} preset="luxury-gold" /> Leadership
-                        </h3>
-                        <div className="space-y-6">
-                            {profile.leadership.map((lead, index) => (
-                                <div key={index} className="bg-spotify-dark p-6 rounded-xl border border-white/5 hover:border-spotify-green/50 transition-colors">
-                                    <h4 className="text-lg font-bold text-white">{lead.role}</h4>
-                                    <h5 className="text-spotify-green">{lead.org}</h5>
-                                    <p className="text-spotify-grey text-sm mt-2">{lead.desc}</p>
+                {/* Education, Leadership & Certifications */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="rounded-2xl border border-white/[0.07] bg-[#111114] p-6">
+                        <div className="flex items-center gap-2 text-sm font-semibold text-white mb-5">
+                            <GraduationCap size={17} className="text-emerald-400" />
+                            Education
+                        </div>
+                        <div className="space-y-5">
+                            {profile.education.map((edu) => (
+                                <div key={edu.institution} className="border-l-2 border-white/10 pl-4">
+                                    <h4 className="text-sm font-semibold text-white">{edu.institution}</h4>
+                                    <p className="text-sm text-zinc-400 mt-0.5">{edu.degree}</p>
+                                    <p className="text-xs font-mono text-zinc-500 mt-1">
+                                        {edu.year} · {edu.details}
+                                    </p>
                                 </div>
                             ))}
                         </div>
                     </div>
 
-                    <div>
-                        <h3 className="text-2xl font-bold mb-6 flex items-center gap-2 text-white">
-                            <GradientIcon icon={Brain} preset="neon-purple" /> Cognitive Profile
-                        </h3>
-                        <div className="grid grid-cols-1 gap-4">
-                            {profile.cognitive.map((trait, index) => (
-                                <div key={index} className="bg-spotify-dark p-4 rounded-xl border border-white/5 hover:border-spotify-green/50 transition-colors flex items-start gap-4">
-                                    <div className="mt-1 text-spotify-green p-2 bg-white/5 rounded-lg">
-                                        <GradientIcon icon={Brain} preset={trait.preset as any || "neon-purple"} size={16} />
-                                    </div>
-                                    <div>
-                                        <h4 className="text-lg font-bold text-white">{trait.name}</h4>
-                                        <p className="text-spotify-grey text-sm leading-relaxed">{trait.desc}</p>
-                                    </div>
+                    <div className="space-y-6">
+                        <div className="rounded-2xl border border-white/[0.07] bg-[#111114] p-6">
+                            <div className="flex items-center gap-2 text-sm font-semibold text-white mb-4">
+                                <Briefcase size={17} className="text-emerald-400" />
+                                Leadership
+                            </div>
+                            {profile.leadership.map((lead) => (
+                                <div key={lead.role}>
+                                    <h4 className="text-sm font-semibold text-white">{lead.role}</h4>
+                                    <p className="text-xs font-mono text-emerald-400 mt-0.5">{lead.org}</p>
+                                    <p className="text-sm text-zinc-400 mt-2 leading-relaxed">{lead.desc}</p>
                                 </div>
                             ))}
                         </div>
 
-                        {/* Certifications */}
-                        <div className="mt-12">
-                            <h3 className="text-2xl font-bold mb-6 flex items-center gap-2 text-white">
-                                <GradientIcon icon={GraduationCap} preset="spotify-green" /> Certifications
-                            </h3>
-                            <div className="space-y-4">
-                                {profile.certifications.map((cert, index) => (
-                                    <div key={index} className="bg-spotify-dark p-4 rounded-xl border border-white/5 flex items-center justify-between hover:bg-white/5 transition-colors group">
-                                        <div className="flex items-center gap-4">
-                                            <div className="bg-white/10 p-2 rounded-lg text-2xl">{cert.icon}</div>
-                                            <div>
-                                                <h4 className="text-white font-bold group-hover:text-spotify-green transition-colors">{cert.name}</h4>
-                                                <p className="text-spotify-grey text-sm">{cert.issuer} • {cert.date}</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                ))}
+                        <div className="rounded-2xl border border-white/[0.07] bg-[#111114] p-6">
+                            <div className="flex items-center gap-2 text-sm font-semibold text-white mb-4">
+                                <Award size={17} className="text-emerald-400" />
+                                Certifications
                             </div>
+                            <ul className="space-y-2.5">
+                                {profile.certifications.map((cert) => (
+                                    <li
+                                        key={cert.name}
+                                        className="flex items-center justify-between text-sm border-b border-white/[0.05] pb-2 last:border-0 last:pb-0"
+                                    >
+                                        <span className="text-zinc-200 font-medium">{cert.name}</span>
+                                        <span className="text-xs font-mono text-zinc-500">
+                                            {cert.issuer} · {cert.date}
+                                        </span>
+                                    </li>
+                                ))}
+                            </ul>
                         </div>
                     </div>
                 </div>
-
-            </motion.div>
-        </section>
+            </section>
+        </div>
     )
 }
 
