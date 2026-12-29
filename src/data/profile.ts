@@ -35,7 +35,7 @@ export const profile = {
     },
     highlights: [
         { label: "ADEN (Y Combinator)", value: "Core Framework Contributor" },
-        { label: "LangGraph", value: "Merged PRs #8357 & #8361" },
+        { label: "LangGraph", value: "Authored PRs #8357 & #8361" },
         { label: "Handshake AI", value: "Stumping Frontier LLMs (Docker)" },
         { label: "Awesome Quant", value: "Listed Python Library" }
     ],
